@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-DO Page</title>
+</head>
+<body>
+    
+    <h1>To-Do Page</h1>
+    <h2></h2>
+    <ul id="list"></ul>
+    <input id="data" type="text">
+    <button id="action">Add Task</button>
+
+    <h2>Complited</h2>
+    <ul id="Complited"></ul>
+    
+</body>
+<script>
+    let btn = document.getElementById("action");
+    let data = document.getElementById("data");
+    let todolist = document.getElementById("list");
+    let Complited = document.getElementById("Complited");
+
+    let list = new Array();
+
+    btn.addEventListener("click",(event)=>{
+
+        if(data.value!=""){
+        list.push(data.value);
+        todolist.innerHTML += "<li id="+(list.length-1)+">"+ data.value+"<button onclick=pros("+(list.length-1)+")>Complited</button></li>"
+       
+        data.value="";
+        }
+    })
+
+    function pros(id){
+            
+            Complited.innerHTML += "<li>"+list[id]+"</li>"
+            console.log(Complited.innerHTML );
+            
+        }
+</script>
+</html>
