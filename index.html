@@ -3,32 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To-Do Page</title>
-    <link rel="stylesheet" href="main.css">
+    <title>To-DO Page</title>
 </head>
-
 <body>
-
-<div class="container">
-
+    
     <h1>To-Do Page</h1>
-
-    <input type="text" id="task" placeholder="Add Task">
+    <h2></h2>
+    <ul id="list"></ul>
+    <input id="data" type="text">
     <button id="action">Add Task</button>
 
-    <div class="actionContainer">
-        <h2>Action</h2>
-        <ul id="doDoList"></ul>
-    </div>
-
-    <div class="actionContainer">
-        <h2>Finished Task</h2>
-        <ul id="finishedList"></ul>
-    </div>
-
-</div>
-
-<script src="script.js"></script>
-
+    <h2>Complited</h2>
+    <ul id="Complited"></ul>
+    
 </body>
+<script>
+    let btn = document.getElementById("action");
+    let data = document.getElementById("data");
+    let todolist = document.getElementById("list");
+    let Complited = document.getElementById("Complited");
+
+    let list = new Array();
+
+    btn.addEventListener("click",(event)=>{
+
+        if(data.value!=""){
+        list.push(data.value);
+        todolist.innerHTML += "<li id="+(list.length-1)+">"+ data.value+"<button onclick=pros("+(list.length-1)+")>Complited</button></li>"
+       
+        data.value="";
+        }
+    })
+
+    function pros(id){
+            
+            Complited.innerHTML += "<li>"+list[id]+"</li>"
+            console.log(Complited.innerHTML );
+            
+        }
+</script>
 </html>
